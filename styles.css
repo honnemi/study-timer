@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'Bitcount Grid Single';
+  src: url('./fonts/BitcountGridSingle-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Darker Grotesque';
+  src: url('./fonts/DarkerGrotesque-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+body {
+    background-color: #F5F7E9;
+    font-family: 'Bitcount Grid Single';
+    font-weight: 400;
+}
+
+.triangle-topleft {
+    width: 0;
+    height: 0;
+    border-top: 80px solid #7AA297;
+    border-right: 80px solid transparent;
+}
+
+.triangle-topright {
+    width: 0;
+    height: 0;
+    border-top: 80px solid #7AA297;
+    border-left: 80px solid transparent;
+}
+
+#roof-top {
+    height: 100px;
+    background-color: #7AA297;
+    text-align: center;
+    padding-top: 20px;
+}
+
+#roof-bot {
+    display: flex;
+    justify-content: space-between;
+}
+
+#main-heading {
+    font-family: 'Darker Grotesque';
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+}
+
+#window-frame {
+    width: 280px;
+    height: 220px;
+    border: 10px solid #744436;
+
+    position: relative;
+    z-index: 1; 
+}
+
+#desk {
+    width: 260px;
+    height: 50px;
+    background-color: #B7B398;
+
+    position: absolute;
+    bottom: 0; 
+    z-index: -1; 
+}
+
+.flex-container-center {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+button {
+    background-color: #744436;
+    border: none;
+    padding: 10px;
+    width: 200px;
+
+    font-family: 'Bitcount Grid Single';
+    font-weight: 400;
+    font-size: 40px;
+    color: #F5F7E9;
+}
+
+.pixel-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  
+  width: 256px;
+  height: 256px;
+}
+
+#keyboard {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: block;
+    bottom: -20px; 
+}
+
+
+
