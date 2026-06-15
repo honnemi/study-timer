@@ -38,11 +38,15 @@ body {
     border-left: 80px solid transparent;
 }
 
+#roof {
+    filter: drop-shadow(0px 8px 10px rgba(0, 0, 0, 0.15));
+}
+
 #roof-top {
-    height: 100px;
+    height: 80px;
     background-color: #7AA297;
     text-align: center;
-    padding-top: 20px;
+    padding-top: 10px;
 }
 
 #roof-bot {
@@ -61,19 +65,21 @@ body {
     width: 280px;
     height: 220px;
     border: 10px solid #744436;
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
 
     position: relative;
-    z-index: 1; 
 }
 
 #desk {
-    width: 260px;
+    width: 280px;
     height: 50px;
     background-color: #B7B398;
 
     position: absolute;
     bottom: 0; 
-    z-index: -1; 
+    z-index: -1;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .flex-container-center {
@@ -87,11 +93,14 @@ button {
     border: none;
     padding: 10px;
     width: 200px;
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
 
     font-family: 'Bitcount Grid Single';
     font-weight: 400;
     font-size: 40px;
     color: #F5F7E9;
+
+    cursor: pointer;
 }
 
 .pixel-sprite {
@@ -104,12 +113,106 @@ button {
 
 #keyboard {
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 2;
+    z-index: 1;
     display: block;
     bottom: -20px; 
+    left: 50%;
+    transform: translateX(-50%);
 }
 
+#timer {
+    position: absolute;
+    width: 220px;
+    padding: 5px;
+    background-color: #39383D;
+    z-index: 2;
+    top: 160px;
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
+}
 
+#timer-value {
+    font-family: 'Bitcount Grid Single';
+    font-weight: 400;
+    font-size: 40px;
+    color: #F5F7E9;
+    text-align: center;
+}
 
+#timer-label {
+    font-size: 20px;
+    font-weight: 500;
+
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#typing-cat {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    bottom: -20px; 
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 256px; 
+    height: 256px; 
+    object-fit: cover; 
+    object-position: 0px 0px;
+  
+    animation: shiftFrames 0.4s steps(4) infinite;
+}
+
+@keyframes shiftFrames {
+  from { object-position: 0px 0px; }
+  to { object-position: -1024px 0px; } 
+}
+
+#standby-cat {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    bottom: -20px; 
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#setup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#setup-controls {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 15px;
+}
+
+.selector {
+    width: 100px;
+    padding: 8px;
+
+    font-family: 'Bitcount Grid Single';
+    font-size: 16px;
+
+    background-color: #B7B398;
+
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
+
+    cursor: pointer;
+}
+
+.selector:focus {
+    outline: none;
+}
+
+#commence-study-button {
+    width: 200px;
+}

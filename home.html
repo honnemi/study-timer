@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'"
-    />
-    <meta
-      http-equiv="X-Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'"
-    />
-    <title>Study Timer</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <header>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+  <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+  <title>Study Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <div id="roof">
       <div id="roof-top">
         <h1 id="main-heading">hello!</h1>
       </div>
@@ -22,18 +19,50 @@
         <div class="triangle-topleft"></div>
         <div class="triangle-topright"></div>
       </div>
-    </header>
-    <main>
-      <div class="flex-container-center">
-        <div id="window-frame">
-          <img id="keyboard" class="pixel-sprite" src="./images/keyboard.png">
-          <div id="desk"></div>
+    </div>
+  </header>
+  <main>
+    <p id="timer-label" class="hidden">time elapsed:</p>
+    <div class="flex-container-center">
+      <div id="timer" class="hidden">
+        <p id="timer-value" class="hidden">00:00:00</p>
+      </div>
+      <div id="window-frame">
+        <img id="keyboard" class="pixel-sprite" src="./images/keyboard.png">
+        <img id="standby-cat" class="pixel-sprite hidden" src="./images/blink.png">
+        <img id="typing-cat" class="pixel-sprite hidden" src="./images/idle.png">
+        <div id="desk"></div>
+      </div>
+    </div>
+    <div class="flex-container-center">
+    <button id="start-button">START</button>
+    <button id="stop-button" class="hidden">STOP</button>
+    <div id="setup" class="hidden">
+        <div id="setup-controls">
+            <p>break for</p>
+            <select id="break-len-selector" class="selector">
+                <option>10 min</option>
+                <option>20 min</option>
+                <option>30 min</option>
+                <option>40 min</option>
+                <option>50 min</option>
+                <option>60 min</option>
+            </select>
+            <p>every</p>
+            <select id="break-freq-selector" class="selector">
+                <option>10 min</option>
+                <option>20 min</option>
+                <option>30 min</option>
+                <option>40 min</option>
+                <option>50 min</option>
+                <option>60 min</option>
+            </select>
         </div>
-      </div>
-       <div class="flex-container-center">
-        <button id="start-button">START</button>
-      </div>
-    </main>
-    <script src="script.js"></script>
-  </body>
+        <button id="commence-study-button">GO</button>
+    </div>
+  </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+
 </html>
