@@ -1,4 +1,5 @@
 // DOM ELEMENTS
+
 const windowTitle = document.getElementById('window-title');
 const homeHeading = document.getElementById('home-heading'); 
 const statusMessage = document.getElementById('status-message');
@@ -20,6 +21,7 @@ const studyTimerBox = document.getElementById('study-timer');
 const studyTimerValue = document.getElementById('study-timer-value');
 
 // STATE MACHINE LOGIC
+
 const stateMachine = {
   initial: 'HOME',
   states: {
@@ -53,6 +55,7 @@ function send(event) {
 }
 
 // TIMER VARIABLES
+
 let timerLoop = null; 
 let timerDuration = 0; 
 
@@ -72,6 +75,7 @@ function clearActiveIntervals() {
 }
 
 // FUNCTIONS TO RENDER EACH PAGE
+
 function renderHome() {
   clearActiveIntervals();
   windowTitle.textContent = greeting();
@@ -115,6 +119,7 @@ function renderStudy() {
   statusMessage.classList.toggle('hidden', true);
 
   // STUDY TIMER LOOP
+
   if (timerLoop !== null) return; 
 
   timerLoop = setInterval(() => {
@@ -131,7 +136,8 @@ function renderStudy() {
     const frequencySeconds = frequencyMinutes * 60;
 
     if (timerDuration > 0 && timerDuration % frequencySeconds === 0) {
-      send('BREAK');
+        notifyBreakStart(breakLen);
+        send('BREAK');
     }
   }, 1000);
 }
@@ -146,12 +152,14 @@ function renderBreak() {
   statusMessage.classList.toggle('hidden', false);
 
   // PAUSE STUDY TIMER
+
   if (timerLoop !== null) {
     clearInterval(timerLoop); 
     timerLoop = null;
   }
 
   // BREAK TIMER LOOP
+
   if (breakTimerLoop !== null) return; 
 
   breakTimerDuration = 0; 
@@ -169,14 +177,15 @@ function renderBreak() {
     statusMessage.textContent = `You have ${mins}:${String(secs).padStart(2, '0')} remaining :]`;
     
     if (breakTimerDuration >= lengthSeconds) {
-      clearActiveIntervals();
-      send('NEXT');
+        clearActiveIntervals();
+        notifyBreakEnd();
+        send('NEXT');
     }
   }, 1000);
 }
 
 function renderEndStudy() {
-  windowTitle.textContent = "good job!";
+  windowTitle.textContent = "great work!";
 
   clearActiveIntervals(); 
 
@@ -194,6 +203,7 @@ function renderEndStudy() {
 }       
 
 // GET APPROPRIATE GREETING
+
 function greeting() {
   const hours = new Date().getHours();
   if (hours >= 17) return "good evening!";
@@ -201,10 +211,69 @@ function greeting() {
   return "good morning!";
 }
 
+// PLAY SOUND ON BUTTON CLICK
+
+const clickSound = new Audio('audio/mouse-click.mp3'); 
+
+function playClick() {
+  clickSound.currentTime = 0;
+  clickSound.play().catch(err => console.log("Audio play blocked by browser:", err));
+}
+
 // TRANSITION STATES ON BUTTON CLICK
-startButton.addEventListener('click', () => send('NEXT'));
-goButton.addEventListener('click', () => send('NEXT'));
-stopButton.addEventListener('click', () => send('NEXT'));
-homeButton.addEventListener('click', () => send('GO_HOME')); 
+
+startButton.addEventListener('click', () => { playClick(); send('NEXT'); });
+goButton.addEventListener('click', () => { playClick(); send('NEXT'); });
+stopButton.addEventListener('click', () => { playClick(); send('NEXT'); });
+homeButton.addEventListener('click', () => { playClick(); send('GO_HOME'); });
+
+// BREAK NOTIFICATIONS
+
+function notifyBreakStart(breakLen) {
+  const lengthMinutes = parseInt(breakLen.value, 10) || 5; 
+
+  const notification = new Notification('Study Timer', {
+    title: 'Break started',
+    body: `Time for a ${lengthMinutes} min break!`,
+    icon: 'images/icon.png'
+    });
+}
+
+function notifyBreakEnd() {
+  const notification = new Notification('Study Timer', {
+    title: 'Break ended',
+    body: 'Time to lock in! Your break is over.',
+    icon: 'images/icon.png' 
+  });
+}
+
+// CLOSE BUTTON FUNCTIONALITY
+
+const closeBtn = document.getElementById('close-window-btn');
+
+closeBtn.addEventListener('click', () => {
+  // Define our shutdown logic
+  function terminateApp() {
+    if (window.require) {
+      const { ipcRenderer } = window.require('electron');
+      ipcRenderer.send('close-me');
+    } else {
+      window.close(); 
+    }
+  }
+
+  clickSound.currentTime = 0;
+
+  clickSound.onended = () => {
+    terminateApp();
+  };
+
+  clickSound.play().catch(err => {
+    console.log("Audio play blocked or failed:", err);
+    terminateApp();
+  });
+
+  setTimeout(terminateApp, 300);
+});
 
 renderHome();

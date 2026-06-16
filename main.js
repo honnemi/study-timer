@@ -1,14 +1,25 @@
-const { app, BrowserWindow } = require('electron/main')
+const { app, BrowserWindow, ipcMain } = require('electron/main')
+
+const path = require('path');
+
+
+
+app.setAppUserModelId('com.honnemi.studytimer');
 
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 400,
-    height: 600,
+    height: 575,
     resizable: false,
     maximizable: false,
     fullscreenable: false,
     autoHideMenuBar: true,
-    transparent: false
+    transparent: false,
+    frame: false,
+    icon: path.join(__dirname, 'images/icon.png'), 
+    webPreferences: {
+      nodeIntegration: true
+    }
   })
 
   win.loadFile('home.html')

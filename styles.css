@@ -1,13 +1,16 @@
 :root {
-  --bg: #c0c0c0;           /* classic Win grey */
-  --panel: #dfdfdf;       /* raised UI surface */
-  --shadow: #808080;      /* dark border */
-  --highlight: #ffffff;   /* top/left highlight */
+  --bg: #c0c0c0;          
+  --panel: #dfdfdf;      
+  --shadow: #808080;     
+  --highlight: #ffffff;   
 
-  --title-blue: #000080;  /* Win95 active window blue */
+  --outer-shadow: #000000;  
+  --inner-grey: #dfdfdf;   
+
+  --title-blue: #000080;  
   --title-text: #ffffff;
 
-  --accent: #0000ff;      /* links / selection */
+  --accent: #0000ff;     
   --text: #000000;
 
   --h: 36px;
@@ -62,29 +65,37 @@ h1 {
 #window-title-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start; 
+    height: 40px;               
+    background: linear-gradient(90deg, var(--title-blue), #1084d0); 
+    padding: 8px;
 
-    height: 32px;
-    background-color: var(--title-blue);
+    -webkit-app-region: drag;
+
+    justify-content: space-between; 
 }
 
 #window-title {
     font-family: 'W95F';
-    font-size: var(--p);
+    font-size: 14px; 
+    font-weight: bold;
     color: var(--title-text);
+    margin-left: 4px;
 }
 
 #study-timer {
-    background: var(--panel);
-
-    border-top: 4px solid var(--highlight);
-    border-left: 4px solid var(--highlight);
-    border-right: 4px solid var(--shadow);
-    border-bottom: 4px solid var(--shadow);
-
+    background: #ffffff; 
+    
+    border-top: 2px solid var(--shadow);
+    border-left: 2px solid var(--shadow);
+    border-right: 2px solid var(--highlight);
+    border-bottom: 2px solid var(--highlight);
+    box-shadow: 
+        1px 1px 0px 0px var(--outer-shadow) inset,
+        -1px -1px 0px 0px var(--panel) inset;
+        
     padding: 15px;
-
-    color: black;
+    color: #000000;
 }
 
 #study-timer-value {
@@ -104,12 +115,15 @@ h1 {
     width: 280px;
     height: 220px;
 
-    background: var(--panel);
+    background: #ffffff;
 
-    border-top: 4px solid var(--highlight);
-    border-left: 4px solid var(--highlight);
-    border-right: 4px solid var(--shadow);
-    border-bottom: 4px solid var(--shadow);
+    border-top: 2px solid var(--shadow);
+    border-left: 2px solid var(--shadow);
+    border-right: 2px solid var(--highlight);
+    border-bottom: 2px solid var(--highlight);
+    box-shadow: 
+        1px 1px 0px 0px var(--outer-shadow) inset,
+        -1px -1px 0px 0px var(--panel) inset;
 
     box-shadow: none;
     position: relative;
@@ -118,26 +132,31 @@ h1 {
 button {
     background: var(--panel);
 
-    border-top: 4px solid var(--highlight);
-    border-left: 4px solid var(--highlight);
-    border-right: 4px solid var(--shadow);
-    border-bottom: 4px solid var(--shadow);
-
-    padding: 8px;
-    width: 200px;
-
+    border-top: 2px solid var(--highlight);
+    border-left: 2px solid var(--highlight);
+    border-right: 2px solid var(--shadow);
+    border-bottom: 2px solid var(--shadow);
+    box-shadow: 
+        1px 1px 0px 0px var(--outer-shadow),
+        -1px -1px 0px 0px var(--inner-grey) inset;
+        
+    padding: 4px 12px; 
+    min-width: 80px;   
     font-family: 'W95F';
     font-size: 16px;
     color: var(--text);
-
     cursor: pointer;
 }
 
-button:active {
-    border-top: 4px solid var(--shadow);
-    border-left: 4px solid var(--shadow);
-    border-right: 4px solid var(--highlight);
-    border-bottom: 4px solid var(--highlight);
+button:active, #close-window-btn:active {
+
+    border-top: 2px solid var(--shadow);
+    border-left: 2px solid var(--shadow);
+    border-right: 2px solid var(--highlight);
+    border-bottom: 2px solid var(--highlight);
+    box-shadow: 
+        1px 1px 0px 0px var(--highlight),
+        1px 1px 0px 0px var(--outer-shadow) inset;
 }
 
 .pixel-sprite {
@@ -193,14 +212,18 @@ button:active {
 }
 
 .selector {
-    background: var(--panel);
-    border-top: 2px solid var(--highlight);
-    border-left: 2px solid var(--highlight);
-    border-right: 2px solid var(--shadow);
-    border-bottom: 2px solid var(--shadow);
+    background: #ffffff; 
+    height: 24px;
+    
+    border-top: 2px solid var(--shadow);
+    border-left: 2px solid var(--shadow);
+    border-right: 2px solid var(--highlight);
+    border-bottom: 2px solid var(--highlight);
+    box-shadow: 1px 1px 0px 0px var(--outer-shadow) inset;
 
     font-family: 'W95F';
     color: black;
+    padding: 2px;
 }
 
 .selector:focus {
@@ -209,6 +232,75 @@ button:active {
 
 #status-message {
     text-align: center;
-    font-size: 20px;
-    width: 250px;
+    font-size: 16px;
+    font-family: 'W95F';
+    background: var(--panel);
+    width: 280px;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-top: 1px solid var(--shadow);
+    border-left: 1px solid var(--shadow);
+    border-right: 1px solid var(--highlight);
+    border-bottom: 1px solid var(--highlight);
+    padding: 4px;
+}
+
+#window-controls {
+    display: flex;
+    align-items: center;
+
+    -webkit-app-region: no-drag;
+}
+
+#close-window-btn {
+    background: var(--panel);
+    color: #000000;
+    font-family: 'Arial', sans-serif; 
+    font-size: 11px;
+    font-weight: bold;
+    
+    width: 16px; 
+    height: 14px;
+    
+    padding: 0;
+    margin: 0;
+    border: none; 
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    border-top: 1px solid var(--highlight);
+    border-left: 1px solid var(--highlight);
+    border-right: 1px solid var(--shadow);
+    border-bottom: 1px solid var(--shadow);
+}
+
+#close-window-btn:active {
+    padding-top: 1px;
+    padding-left: 1px;
+}
+
+.title-bar-left-group {
+    display: flex;
+    align-items: center;
+    gap: 4px; 
+}
+
+#window-title-icon {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated; 
+}
+
+#window-title {
+    font-family: 'W95F';
+    font-size: 14px; 
+    font-weight: bold;
+    color: var(--title-text);
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.5);
 }
