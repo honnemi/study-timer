@@ -174,7 +174,7 @@ function renderBreak() {
     const mins = Math.floor(remainingSeconds / 60);
     const secs = remainingSeconds % 60;
 
-    statusMessage.textContent = `You have ${mins}:${String(secs).padStart(2, '0')} remaining :]`;
+    statusMessage.textContent = `You have ${mins}:${String(secs).padStart(2, '0')} remaining.`;
     
     if (breakTimerDuration >= lengthSeconds) {
         clearActiveIntervals();
@@ -206,7 +206,7 @@ function renderEndStudy() {
 
 function greeting() {
   const hours = new Date().getHours();
-  if (hours >= 17) return "good evening!";
+  if (hours >= 17) return "good evening! ";
   if (hours >= 12) return "good afternoon!";
   return "good morning!";
 }

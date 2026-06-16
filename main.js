@@ -2,9 +2,7 @@ const { app, BrowserWindow, ipcMain } = require('electron/main')
 
 const path = require('path');
 
-
-
-app.setAppUserModelId('com.honnemi.studytimer');
+app.setAppUserModelId('com.honnemi.studytimerv2');
 
 const createWindow = () => {
   const win = new BrowserWindow({
